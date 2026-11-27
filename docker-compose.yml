@@ -11,6 +11,8 @@ services:
       - .env
     ports:
       - 8000:8000
+    depends_on:
+      - db
     networks:
       - backend_net
       - monitoring_net
@@ -33,6 +35,8 @@ services:
       - .env
     environment:
       - DATA_SOURCE_NAME=postgresql://prometheus_exporter:prometheus_exporter@db:5432/${DB_NAME}?sslmode=disable
+    depends_on:
+      - db
     networks:
       - monitoring_net
 
